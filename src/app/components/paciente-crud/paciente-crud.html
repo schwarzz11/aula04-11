@@ -1,0 +1,101 @@
+<div class="container">
+  @if (isEditing()) {
+  <h2>Editar Paciente</h2>
+  } @else {
+  <h2>Cadastro de Pacientes</h2>
+  } @if (successMessage(); as msg) {
+  <div class="message success">{{ msg }}</div>
+  } @if (errorMessage(); as msg) {
+  <div class="message error">{{ msg }}</div>
+  }
+
+  <form [formGroup]="pacienteForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nome">Nome:</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Nome Completo" />
+
+      @if (f['nome'].invalid && (f['nome'].dirty || f['nome'].touched)) {
+      <div class="validation-error">
+        @if (f['nome'].errors?.['required']) { Nome é obrigatório. }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="cpf">CPF:</label>
+      <input id="cpf" type="text" formControlName="cpf" placeholder="000.000.000-00" />
+
+      @if (f['cpf'].invalid && (f['cpf'].dirty || f['cpf'].touched)) {
+      <div class="validation-error">@if (f['cpf'].errors?.['required']) { CPF é obrigatório. }</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input id="email" type="email" formControlName="email" placeholder="seu@email.com" />
+
+      @if (f['email'].invalid && (f['email'].dirty || f['email'].touched)) {
+      <div class="validation-error">
+        @if (f['email'].errors?.['required']) { Email é obrigatório. } @if
+        (f['email'].errors?.['email']) { Formato de email inválido. }
+      </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="telefone">Telefone:</label>
+      <input id="telefone" type="text" formControlName="telefone" placeholder="(00) 00000-0000" />
+
+      @if (f['telefone'].invalid && (f['telefone'].dirty || f['telefone'].touched)) {
+      <div class="validation-error">
+        @if (f['telefone'].errors?.['required']) { Telefone é obrigatório. }
+      </div>
+      }
+    </div>
+
+    <div class="button-group">
+      @if (isEditing()) {
+      <button type="submit" [disabled]="pacienteForm.invalid">Atualizar</button>
+      <button type="button" class="btn-secondary" (click)="onCancel()">Cancelar</button>
+      } @else {
+      <button type="submit" [disabled]="pacienteForm.invalid">Salvar Paciente</button>
+      }
+    </div>
+  </form>
+
+  <hr />
+
+  <h3>Pacientes Cadastrados</h3>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (paciente of pacientes(); track paciente.id) {
+        <tr>
+          <td>{{ paciente.nome }}</td>
+          <td>{{ paciente.cpf }}</td>
+          <td>{{ paciente.email }}</td>
+          <td>{{ paciente.telefone }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="onEdit(paciente)">Editar</button>
+            <button class="btn-delete" (click)="onDelete(paciente.id)">Excluir</button>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="5">Nenhum paciente cadastrado ainda.</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

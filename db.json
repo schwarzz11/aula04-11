@@ -1,0 +1,18 @@
+{
+  "pacientes": [
+    {
+      "id": "1",
+      "nome": "Ana Silva ",
+      "cpf": "111.222.333-44",
+      "email": "ana@email.com",
+      "telefone": "11987654321"
+    },
+    {
+      "id": "2",
+      "nome": "Bruno Costa ",
+      "cpf": "555.666.777-88",
+      "email": "bruno@email.com",
+      "telefone": "21987654321"
+    }
+  ]
+}
